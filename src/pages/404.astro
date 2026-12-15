@@ -132,7 +132,7 @@ const flakes = Array.from({ length: 18 }, (_, i) => ({
 
 <script>
   // Unter /en/… die englischen Texte zeigen
-  if (location.pathname.startsWith('/en/')) {
+  if (location.pathname.startsWith(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/en/`)) {
     document.documentElement.lang = 'en';
     document.title = 'Page not found – PNProtect';
     document.querySelectorAll<HTMLElement>('[data-lang]').forEach((el) => {

@@ -3,11 +3,21 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'de';
 
 /**
+ * Basis-Pfad der Website ohne abschließenden Slash: '' auf pnprotect.de,
+ * '/pnprotect-website' in der GitHub-Pages-Vorschau (siehe astro.config.mjs).
+ */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Hängt den Basis-Pfad vor einen absoluten Pfad, z. B. '/produkte/'. */
+export const withBase = (path: string) => BASE + path;
+/** Entfernt den Basis-Pfad wieder, z. B. für Vergleiche und kanonische URLs. */
+export const stripBase = (path: string) => (BASE && path.startsWith(BASE) ? path.slice(BASE.length) || '/' : path);
+
+/**
  * Seiten-Schlüssel → Pfad je Sprache.
  * Die Pfade entsprechen der bisherigen WordPress-Struktur, damit bestehende Links und
  * Google-Rankings erhalten bleiben (englische Produktseiten lagen unter /en/product/).
  */
-export const routes = {
+const paths = {
   home: { de: '/', en: '/en/' },
   products: { de: '/produkte/', en: '/en/produkte/' },
   business: { de: '/fuer-unternehmen/', en: '/en/fuer-unternehmen/' },
@@ -16,10 +26,15 @@ export const routes = {
   privacy: { de: '/datenschutzerklaerung/', en: '/en/datenschutzerklaerung/' },
   terms: { de: '/agb/', en: '/en/agb/' },
 } as const;
+
+/** Link-Ziele je Seite und Sprache (inkl. Basis-Pfad). */
+export const routes = Object.fromEntries(
+  Object.entries(paths).map(([k, v]) => [k, { de: withBase(v.de), en: withBase(v.en) }]),
+) as { [K in keyof typeof paths]: Record<Lang, string> };
 export type RouteKey = keyof typeof routes;
 
 export const productPath = (slug: string, lang: Lang) =>
-  lang === 'de' ? `/produkt/${slug}/` : `/en/product/${slug}/`;
+  withBase(lang === 'de' ? `/produkt/${slug}/` : `/en/product/${slug}/`);
 
 export const ui = {
   de: {
@@ -85,13 +100,14 @@ export function useTranslations(lang: Lang) {
 }
 
 export function getLangFromUrl(url: URL): Lang {
-  const [, first] = url.pathname.split('/');
+  const [, first] = stripBase(url.pathname).split('/');
   return first === 'en' ? 'en' : 'de';
 }
 
-/** Liefert den Pfad derselben Seite in der jeweils anderen Sprache. */
+/** Liefert den Pfad derselben Seite in der jeweils anderen Sprache (inkl. Basis-Pfad). */
 export function getAlternatePath(pathname: string, target: Lang): string {
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const p = stripBase(pathname);
+  const path = withBase(p.endsWith('/') ? p : `${p}/`);
   for (const r of Object.values(routes)) {
     if (r.de === path || r.en === path) return r[target];
   }

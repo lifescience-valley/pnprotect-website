@@ -4,7 +4,7 @@ import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import ContactMail from '../components/ContactMail.astro';
 import PartnerBand from '../components/PartnerBand.astro';
-import { productPath, routes, useTranslations, type Lang } from '../i18n';
+import { productPath, routes, useTranslations, withBase, type Lang } from '../i18n';
 import { site } from '../data/site';
 
 interface Props {
@@ -164,7 +164,7 @@ const slides = ['Knie-Produkt.png', 'Ankle-Produkt-scaled.png', 'Ellenbogen-Prod
       <h2>{c.introTitle}</h2>
       <p class="lead">{c.introSub}</p>
       <div class="split">
-        <button class="video-trigger" data-video="/media/Anleitung.mp4" aria-label={t('video.play')}>
+        <button class="video-trigger" data-video={withBase('/media/Anleitung.mp4')} aria-label={t('video.play')}>
           <Img src={c.bodyImg} alt="" width={900} />
           <span class="play"><Icon name="play" size={26} /><span>{t('video.play')}</span></span>
         </button>
