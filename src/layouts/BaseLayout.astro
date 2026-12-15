@@ -9,9 +9,11 @@ interface Props {
   lang: Lang;
   title: string;
   description?: string;
+  /** Seite von Suchmaschinen ausschließen (z. B. 404) */
+  noindex?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 const fullTitle = title === 'PNProtect' ? 'PNProtect – Innovativ. Effektiv. Menschenzentriert.' : `${title} – PNProtect`;
 const desc =
   description ??
@@ -30,6 +32,7 @@ const altEn = new URL(getAlternatePath(Astro.url.pathname, 'en'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="de" href={altDe} />
     <link rel="alternate" hreflang="en" href={altEn} />

@@ -1,14 +1,454 @@
 ---
+/**
+ * 404-Seite im PNProtect-Look: "eingefrorene" 404, bei der die Null ein Kühl-Ring ist,
+ * dazu fallende Schneeflocken. Eine statische 404 gibt es nur einmal – unter /en/…
+ * schaltet ein kleines Skript auf die englischen Texte um.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { routes } from '../i18n';
+import { site } from '../data/site';
+
+const c = {
+  de: {
+    eyebrow: 'Fehler 404',
+    title: 'Hier ist es eiskalt.',
+    text: 'Diese Seite haben wir wohl etwas zu lange gekühlt – sie existiert nicht (mehr) oder ist umgezogen.',
+    home: 'Zur Startseite',
+    products: 'Produkte ansehen',
+    help: 'Vielleicht suchen Sie eines davon:',
+    links: [
+      { href: routes.products.de, icon: 'snowflake', label: 'Produkte', desc: 'Kühlsystem Lite & Thermogerät Pro' },
+      { href: routes.business.de, icon: 'waves', label: 'Für Unternehmen', desc: 'Lösungen für Praxen & Kliniken' },
+      { href: routes.about.de, icon: 'info', label: 'Über uns', desc: 'Team, Mission & Werte' },
+      { href: `mailto:${site.email}?subject=${encodeURIComponent('Seite nicht gefunden')}`, icon: 'mail', label: 'Kontakt', desc: site.email },
+    ],
+  },
+  en: {
+    eyebrow: 'Error 404',
+    title: 'It’s freezing in here.',
+    text: 'Looks like we cooled this page a little too long – it no longer exists or has moved.',
+    home: 'Back to home',
+    products: 'View products',
+    help: 'Maybe you were looking for one of these:',
+    links: [
+      { href: routes.products.en, icon: 'snowflake', label: 'Products', desc: 'Cooling System Lite & Thermo Device Pro' },
+      { href: routes.business.en, icon: 'waves', label: 'For businesses', desc: 'Solutions for practices & clinics' },
+      { href: routes.about.en, icon: 'info', label: 'About us', desc: 'Team, mission & values' },
+      { href: `mailto:${site.email}?subject=${encodeURIComponent('Page not found')}`, icon: 'mail', label: 'Contact', desc: site.email },
+    ],
+  },
+} as const;
+
+const flakes = Array.from({ length: 18 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  size: 10 + ((i * 7) % 16),
+  delay: -((i * 1.7) % 12),
+  dur: 9 + ((i * 5) % 8),
+  drift: ((i % 5) - 2) * 18,
+}));
 ---
 
-<BaseLayout lang="de" title="Seite nicht gefunden">
-  <PageHero title="Seite nicht gefunden" subtitle="Page not found" />
-  <section class="section">
-    <div class="container" style="text-align:center">
-      <p>Die angeforderte Seite existiert leider nicht.</p>
-      <a class="btn" href="/">Zur Startseite</a>
+<BaseLayout lang="de" title="Seite nicht gefunden" noindex>
+  <section class="nf" aria-labelledby="nf-title">
+    <div class="snow" aria-hidden="true">
+      {
+        flakes.map((f) => (
+          <span
+            style={`left:${f.left}%;--s:${f.size}px;--d:${f.dur}s;--dl:${f.delay}s;--x:${f.drift}px`}
+          >
+            <Icon name="snowflake" />
+          </span>
+        ))
+      }
     </div>
+
+    <div class="container inner">
+      <div class="digits" aria-hidden="true">
+        <span class="d">4</span>
+        <span class="ring">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="nf-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" />
+                <stop offset="1" stop-color="#bff0f0" />
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="60" cy="60" r="50" />
+            <circle class="dash" cx="60" cy="60" r="50" stroke="url(#nf-g)" />
+            <circle class="inner-ring" cx="60" cy="60" r="38" />
+          </svg>
+          <span class="core"><Icon name="snowflake" /></span>
+          <span class="temp">−404 °C</span>
+        </span>
+        <span class="d">4</span>
+      </div>
+
+      {
+        (['de', 'en'] as const).map((l) => (
+          <div class="copy" data-lang={l} hidden={l === 'en'} lang={l}>
+            <p class="eyebrow">{c[l].eyebrow}</p>
+            <h1 id={l === 'de' ? 'nf-title' : undefined}>{c[l].title}</h1>
+            <p class="text">{c[l].text}</p>
+            <div class="actions">
+              <a class="btn btn--light" href={routes.home[l]}>{c[l].home} <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href={routes.products[l]}>{c[l].products}</a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7c23.6,2.1,48.7,3.5,103.4-2.5c54.7-6,106.2-25.6,106.2-25.6V0H0v30.3c0,0,72,32.6,158.4,30.5c39.2-0.7,92.8-6.7,134-22.4c21.2-8.1,52.2-18.2,79.7-24.2C399.3,7.9,411.6,7.5,421.9,6.5z"
+        fill="#fff"
+        transform="rotate(180 500 50)"></path>
+    </svg>
+  </section>
+
+  <section class="section help">
+    {
+      (['de', 'en'] as const).map((l) => (
+        <div class="container" data-lang={l} hidden={l === 'en'} lang={l}>
+          <h4>{c[l].help}</h4>
+          <div class="cards">
+            {c[l].links.map((k) => (
+              <a class="card-link" href={k.href}>
+                <span class="ico"><Icon name={k.icon} /></span>
+                <span>
+                  <strong>{k.label}</strong>
+                  <small>{k.desc}</small>
+                </span>
+                <Icon name="arrow" class="go" />
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </section>
 </BaseLayout>
+
+<script>
+  // Unter /en/… die englischen Texte zeigen
+  if (location.pathname.startsWith('/en/')) {
+    document.documentElement.lang = 'en';
+    document.title = 'Page not found – PNProtect';
+    document.querySelectorAll<HTMLElement>('[data-lang]').forEach((el) => {
+      el.hidden = el.dataset.lang !== 'en';
+    });
+    const h = document.querySelector('.copy[data-lang="en"] h1');
+    if (h) h.id = 'nf-title';
+  }
+</script>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: min(100vh, 900px);
+    display: flex;
+    align-items: center;
+    background: var(--gradient);
+    color: #fff;
+    text-align: center;
+    padding: 150px 0 140px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .nf::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 10% 115%, rgba(255, 255, 255, 0.12) 0 24%, transparent 24.2%),
+      radial-gradient(circle at 94% -18%, rgba(255, 255, 255, 0.1) 0 28%, transparent 28.2%);
+  }
+  .inner {
+    position: relative;
+    width: 100%;
+  }
+
+  /* --- 4 ❄ 4 --- */
+  .digits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 24px);
+    margin-bottom: 28px;
+  }
+  .d {
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: clamp(6.5rem, 20vw, 12.5rem);
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 10px 40px rgba(34, 31, 55, 0.18);
+    animation: shiver 6s ease-in-out infinite;
+  }
+  .d:last-child {
+    animation-delay: -3s;
+  }
+  .ring {
+    position: relative;
+    width: clamp(5.6rem, 17vw, 10.5rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 18s linear infinite;
+  }
+  .ring circle {
+    fill: none;
+  }
+  .track {
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 12;
+  }
+  .dash {
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 210 104;
+  }
+  .inner-ring {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 6;
+  }
+  .core {
+    width: 42%;
+    color: #fff;
+    animation: pulse 3.2s ease-in-out infinite;
+  }
+  .core :global(svg) {
+    width: 100%;
+    height: auto;
+    stroke-width: 1.6;
+  }
+  .temp {
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #fff;
+    color: var(--c-primary);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(34, 31, 55, 0.18);
+  }
+
+  /* --- Text --- */
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin: 0 0 8px;
+  }
+  h1 {
+    color: #fff;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0 0 0.35em;
+  }
+  .text {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    font-size: 1.05rem;
+    opacity: 0.95;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .btn--light {
+    background: #fff;
+    color: var(--c-primary);
+  }
+  .btn--light:hover {
+    background: var(--c-secondary);
+    color: #fff;
+  }
+  .btn--ghost {
+    background: transparent;
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  }
+  .btn--ghost:hover {
+    background: #fff;
+    color: var(--c-primary);
+  }
+
+  /* --- Schnee --- */
+  .snow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .snow span {
+    position: absolute;
+    top: -40px;
+    width: var(--s);
+    color: rgba(255, 255, 255, 0.55);
+    animation: fall var(--d) linear var(--dl) infinite;
+  }
+  .snow span :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 70px;
+  }
+
+  /* --- Hilfslinks --- */
+  .help {
+    padding-top: 30px;
+  }
+  .help h4 {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .card-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--c-border);
+    box-shadow: 0 6px 24px rgba(34, 31, 55, 0.06);
+    color: var(--c-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--c-accent);
+    box-shadow: 0 12px 30px rgba(34, 31, 55, 0.1);
+  }
+  .ico {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c-tint);
+    color: var(--c-primary);
+  }
+  .card-link strong {
+    display: block;
+    font-family: var(--font-ui);
+    color: var(--c-secondary);
+  }
+  .card-link small {
+    display: block;
+    color: var(--c-muted);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  .card-link :global(.go) {
+    margin-left: auto;
+    flex: none;
+    color: var(--c-accent);
+    transition: transform 0.2s ease;
+  }
+  .card-link:hover :global(.go) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .nf {
+      padding: 130px 0 110px;
+      min-height: 0;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(0.9) rotate(30deg);
+      opacity: 0.85;
+    }
+  }
+  @keyframes shiver {
+    0%,
+    86%,
+    100% {
+      transform: translateX(0);
+    }
+    88% {
+      transform: translateX(-3px) rotate(-1deg);
+    }
+    90% {
+      transform: translateX(3px) rotate(1deg);
+    }
+    92% {
+      transform: translateX(-2px);
+    }
+    94% {
+      transform: translateX(2px);
+    }
+  }
+  @keyframes fall {
+    from {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate(var(--x), calc(min(100vh, 900px) + 80px)) rotate(240deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .d,
+    .ring svg,
+    .core,
+    .snow span {
+      animation: none;
+    }
+    .snow {
+      display: none;
+    }
+  }
+</style>
