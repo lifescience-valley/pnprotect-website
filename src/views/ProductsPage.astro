@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { productPath, useTranslations, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const shop = productPath(site.shopProductSlug, lang);
+const de = lang === 'de';
+
+const c = de
+  ? {
+      title: 'Produkte',
+      sub: 'Effektive Kälteanwendung –<br/>durch kontrollierte Kühlung.',
+      areasTitle: 'Langzeitkühlung für verschiedene Einsatzbereiche',
+      areas: [
+        ['#kuelgeraet', 'Kühlgeräte', 'Unsere Kühlgeräte sind mit sämtlichen Produkten unseres Sortiments kompatibel und sorgen für eine langanhaltende Kälteanwendung.', false],
+        ['#Gelenke', 'Für Gelenke', 'Eine angenehme Kälte, die das Gelenk mit zunehmender Anwendungsdauer auch in tieferen Gewebeschichten kühlen kann.', false],
+        ['#Chemotherapie', 'Für Chemotherapie', 'Kältetherapie, um gezielt Begleiterscheinungen der Chemotherapie, wie Nervenschädigungen und Haarausfall, zu verhindern.', true],
+      ],
+      infoTitle: 'Unsere Produkte',
+      info: [
+        'Basierend auf der aktiven Kälte-Geltechnologie streben wir die Medizinzertifizierung für unsere Produkte an, damit diese in Zukunft auch für einen medizinischen Anwendungszweck geeignet sind.',
+        'Unser erstes Kühlprodukt ist die Gelenkmanschette und bereits jetzt als Gesundheitsprodukt über unseren Shop erhältlich.',
+      ],
+      devicesTitle: 'Kühlgeräte',
+      liteTitle: 'Kühlgerät Lite',
+      lite: [
+        'Das Kühlgerät Lite bietet einen kostengünstigen Einstieg in die Langzeitkühlung und überzeugt durch seine einfache Handhabung. Mit einem Geräuschpegel von unter 50 dB arbeitet es besonders leise und sorgt für eine angenehme Anwendung.',
+        'Das Gerät besteht aus einer Wasserpumpe, einem isolierten Kühlbehälter sowie einem Verbindungsschlauch mit Wasserschnellverschluss. Der Behälter wird mit 2 Litern kaltem Wasser sowie Kühlakkus oder alternativ Eiswürfeln befüllt und ermöglicht dadurch über mehrere Stunden eine aktive Wasserkühlung.',
+      ],
+      proTitle: 'Thermogerät Pro',
+      pro: [
+        'Das Thermosystem Pro eignet sich besonders für die stationäre Anwendung und bietet zusätzlich zur Langzeitkühlung auch die Möglichkeit einer langanhaltenden Wärmeanwendung. Das Gerät wird mit einem halben Liter Wasser befüllt und kühlt dieses innerhalb von nur 5 Minuten selbstständig auf eine individuell einstellbare Temperatur von bis zu 4 °C herunter.',
+        'Am Thermogerät können Temperaturen von 4 bis 45 °C sowie die jeweilige Anwendungsdauer individuell eingestellt werden. Dadurch ermöglicht das Thermosystem Pro eine präzise Temperatursteuerung und eine komfortable, an die jeweiligen Bedürfnisse angepasste Anwendung.',
+      ],
+      jointTitle: 'Gelenk-Kühlung',
+      joint: [
+        'Die Gelenk-Manschette kann über mehrere Stunden hinweg eine konstante Kühlung bereitstellen. Die Idee dahinter ist, auf eine kontinuierliche Kühlung statt auf eine Schockkühlung zu setzen, wie sie bei der Verwendung von Kühlpacks gegeben ist. Diese bieten bei akuten Verletzungen einen Mehrwert, können jedoch bei einer direkten und zu langen Anwendungsdauer zu lokalen Kälteschäden führen.',
+        'Unsere Langzeitkühlung ermöglicht eine effektive Kühlung über mehrere Stunden und führt damit zu einer zunehmenden Abkühlung des Gewebes.',
+      ],
+      productsTitle: 'Produkte',
+      jointProduct:
+        'Die Langzeitkühlung kann ab sofort in unserem Shop gemietet werden. Aktuell bieten wir eine universelle Manschette an, die sich für die Anwendung am Knie, Ellenbogen und Sprunggelenk eignet. Gleichzeitig arbeiten wir bereits an weiteren Bezügen für die Manschette, sodass sie künftig auch an der Schulter und am Hüftgelenk eingesetzt werden kann.',
+      cipnTitle: 'Chemotherapie-induzierte Polyneuropathie (CIPN)',
+      cipn: 'Weltweit treten jährlich über 20 Millionen neue Krebsfälle auf, davon mehr als 500.000 in Deutschland – mit einer weiterhin steigenden Tendenz. Häufige Krebsarten wie Darm-, Brust- und Lungenkrebs werden oft mit aggressiven Chemotherapeutika behandelt, die den Körper erheblich belasten. Aufgrund fehlender präventiver Maßnahmen kommt es nach der Behandlung häufig zu unerwünschten Nebenwirkungen, darunter die Chemotherapie-induzierte Polyneuropathie (CIPN) und Alopezie (Haarausfall).',
+      pnpTitle: 'Was ist Polyneuropathie (PNP)',
+      pnp: [
+        'Unter Polyneuropathie versteht man eine Erkrankung, die durch eine Schädigung oder Funktionsstörung mehrerer peripherer Nerven im Körper gekennzeichnet ist. Unter anderem kann PNP bei der Behandlung mit Chemotherapeutika hervorgerufen werden. Speziell bei der Behandlung mit Taxanen, Platin-Derivaten oder Vinca-Alcaloiden kann sich eine Polyneuropathie bilden. Die typischen Symptome sind häufig Empfindungsstörungen wie Kribbeln, Stechen, Brennen, Empfindlichkeit gegenüber Berührungen, Schwierigkeiten bei der Feinmotorik und Taubheitsgefühle, die sich in den Extremitäten bemerkbar machen und meist ihren Ursprung in den Zehen und Fingern haben.',
+        'Studien haben ergeben, dass Präventivmaßnahmen wie Kühlung und Kompression, während der chemotherapeutischen Behandlung, PNP verhindern kann.',
+        'Wichtig ist hierbei, dass sich die Chemotherapeutika während der gesamten Behandlung an den Händen und Füßen nicht ausbreiten können.',
+        'Kälte und Kompression verringern lokal die Durchblutung und reduzieren so die Verteilung von Chemotherapeutika in Händen und Füßen.',
+      ],
+      chemo: [
+        'Die aktuelle S3-Leitlinie „Supportive Therapie bei onkologischen PatientInnen“ empfiehlt präventiv die Kryo- (Kälte-) und Kompressionstherapie zum Schutz der Nerven an Händen und Füßen. Zudem kann der Stoffwechsel der Haarwurzeln durch Kühlung verlangsamt werden.',
+        'Unsere Kopfhaube setzt genau dort an und kühlt die Kopfhaut gezielt herunter, um die Haarwurzeln zu schützen und das Risiko einer Alopezie (Haarausfall) zu reduzieren, während die Handschuhe und Füßlinge gezielt Handflächen, Fingerspitzen sowie Füße und Zehen kühlen.',
+        'Durch die vorübergehende Verengung der Blutgefäße kann weniger Wirkstoff in diese Bereiche gelangen, wodurch chemotherapiebedingte Nervenschädigungen an Händen und Füßen reduziert werden können.',
+      ],
+      chemoAlts: ['Kopfhaube', 'Handschuh', 'Füßling'],
+    }
+  : {
+      title: 'Products',
+      sub: 'Effective Cold Therapy –<br/>through controlled cooling.',
+      areasTitle: 'Long-lasting cooling for a wide range of applications',
+      areas: [
+        ['#kuelgeraet', 'Cooling devices', 'Our cooling devices are compatible with all products in our range and provide long-lasting cold therapy.', false],
+        ['#Gelenke', 'For joints', 'A pleasant cooling effect that can gradually reach and cool deeper tissue layers around the joint during extended use.', false],
+        ['#Chemotherapie', 'For chemotherapy', 'Cold therapy designed to help prevent chemotherapy-related side effects such as peripheral neuropathy and hair loss.', true],
+      ],
+      infoTitle: 'Our products',
+      info: [
+        'Based on our active cooling gel technology, we aim to obtain medical certification for our products so they may be suitable for medical applications in the future.',
+        'Our first cooling product, the Joint Cooling Cuff, is already available through our online shop as a wellness product.',
+      ],
+      devicesTitle: 'Cooling devices',
+      liteTitle: 'Cooling Device Lite',
+      lite: [
+        'The Lite Cooling Device offers an affordable entry into long-term cooling and stands out for its ease of use. With a noise level of less than 50 dB, it operates particularly quietly, ensuring a comfortable application.',
+        'The device consists of a water pump, an insulated cooling container, and a connecting hose with a quick-release water coupling. The container is filled with 2 liters of cold water and cooling packs or, alternatively, ice cubes, enabling active water cooling for several hours.',
+      ],
+      proTitle: 'Thermo Device Pro',
+      pro: [
+        'The Thermo System Pro is particularly suitable for stationary use and, in addition to long-term cooling, also offers the option of long-lasting heat therapy. The device is filled with 0.5 liters of water and automatically cools the water to a user-defined temperature of as low as 4 °C within just 5 minutes.',
+        'The Thermo Device allows temperatures between 4 and 45 °C as well as the application duration to be individually adjusted. This enables the Thermo System Pro to provide precise temperature control and a comfortable application tailored to individual needs.',
+      ],
+      jointTitle: 'Joint cooling',
+      joint: [
+        'The joint sleeve can provide constant cooling over several hours. The idea behind it is to rely on continuous cooling rather than shock cooling, as is the case with ice packs. These can be beneficial for acute injuries, but when applied directly and for too long, they may lead to local cold-related tissue damage.',
+        'Our long-term cooling enables effective cooling over several hours, thereby leading to a gradual reduction in tissue temperature.',
+      ],
+      productsTitle: 'Products',
+      jointProduct:
+        'Long-term cooling can now be rented directly from our online shop. We currently offer a universal cuff that is suitable for use on the knee, elbow, and ankle. At the same time, we are already developing additional covers for the cuff, which will enable its use on the shoulder and hip in the future.',
+      cipnTitle: 'Chemotherapy-induced peripheral neuropathy (CIPN)',
+      cipn: 'Worldwide, more than 20 million new cancer cases occur each year, including over 500,000 in Germany – with a continuing upward trend. Common cancers such as colorectal, breast, and lung cancer are often treated with aggressive chemotherapeutic agents that place a significant burden on the body. Due to a lack of preventive measures, unwanted side effects frequently occur after treatment, including chemotherapy-induced peripheral neuropathy (CIPN) and alopecia (hair loss).',
+      pnpTitle: 'What is polyneuropathy (PNP)?',
+      pnp: [
+        'Polyneuropathy refers to a condition characterized by damage or dysfunction of multiple peripheral nerves in the body. Among other causes, PNP can be induced by treatment with chemotherapeutic agents. In particular, chemotherapy with taxanes, platinum-based compounds, or vinca alkaloids can lead to the development of polyneuropathy. Typical symptoms often include sensory disturbances such as tingling, stabbing pain, burning sensations, hypersensitivity to touch, difficulties with fine motor skills, and numbness. These symptoms usually occur in the extremities and most commonly originate in the toes and fingers.',
+        'Studies have shown that preventive measures such as cooling and compression during chemotherapy treatment can help prevent PNP.',
+        'It is important that the chemotherapeutic agents are prevented from spreading to the hands and feet throughout the entire treatment.',
+        'Cold and compression reduce local blood circulation and thereby decrease the distribution of chemotherapeutic agents in the hands and feet.',
+      ],
+      chemo: [
+        'The current S3 guideline “Supportive Care in Oncology Patients” recommends preventive cryotherapy (cold therapy) and compression therapy to protect the nerves in the hands and feet. In addition, cooling can slow down the metabolism of hair follicles.',
+        'Our scalp cooling cap targets this effect precisely by cooling the scalp in a controlled manner to protect the hair follicles and reduce the risk of alopecia (hair loss), while the gloves and foot covers specifically cool the palms, fingertips, as well as the feet and toes.',
+        'Through temporary vasoconstriction, less of the active substance can reach these areas, which may help reduce chemotherapy-induced nerve damage in the hands and feet.',
+      ],
+      chemoAlts: ['Scalp cooling cap', 'Glove', 'Foot cover'],
+    };
+---
+
+<BaseLayout lang={lang} title={c.title}>
+  <PageHero title={c.title} subtitle={c.sub} />
+
+  <section class="section areas">
+    <div class="blob" style="width:800px;height:800px;left:-350px;top:100px"></div>
+    <div class="container">
+      <h2 class="dark">{c.areasTitle}</h2>
+      <div class="grid-3">
+        {
+          c.areas.map(([href, title, text, dev]) => (
+            <article class="card area">
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a class="link-more" href={href as string}>{t('more')} <Icon name="arrow" /></a>
+              {dev && <span class="badge-dev"><Icon name="info" />{t('inDevelopment')}</span>}
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="info">
+        <Icon name="info" size={34} />
+        <div>
+          <h3>{c.infoTitle}</h3>
+          {c.info.map((p) => <p>{p}</p>)}
+          <a class="btn" href={shop}>{t('nav.shop')} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kuelgeraet">
+    <div class="container">
+      <h2 class="dark big">{c.devicesTitle}</h2>
+      <div class="split">
+        <div>
+          <h3 class="sub">{c.liteTitle}</h3>
+          {c.lite.map((p) => <p>{p}</p>)}
+        </div>
+        <Img src="Kompressor-Lite-03.png" alt={c.liteTitle} width={520} class="center-img" />
+      </div>
+      <div class="split spaced split--reverse-mobile">
+        <Img src="Kompressor-Pro-02.png" alt={c.proTitle} width={420} class="center-img" />
+        <div>
+          <h3 class="sub">{c.proTitle}</h3>
+          {c.pro.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted" id="Gelenke">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2 class="dark big">{c.jointTitle}</h2>
+          {c.joint.map((p) => <p>{p}</p>)}
+        </div>
+        <Img src="Mensch-Gelenke.png" alt="" width={420} class="center-img" />
+      </div>
+      <h3 class="sub spaced">{c.productsTitle}</h3>
+      <div class="split">
+        <Img src="Manschette_01.png" alt={de ? 'Gelenkmanschette' : 'Joint cuff'} width={420} class="center-img" />
+        <div>
+          <a class="btn" href={shop}>{t('nav.shop')} <Icon name="arrow" /></a>
+          <p class="mt">{c.jointProduct}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="Chemotherapie">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2 class="dark big">{c.cipnTitle}</h2>
+          <p>{c.cipn}</p>
+        </div>
+        <Img src="Mensch-Chemo.png" alt="" width={420} class="center-img" />
+      </div>
+      <div class="pnp">
+        <h3 class="sub">{c.pnpTitle}</h3>
+        {c.pnp.map((p) => <p>{p}</p>)}
+      </div>
+      <h3 class="sub spaced">{c.productsTitle} <span class="badge-dev"><Icon name="info" />{t('inDevelopment')}</span></h3>
+      <div class="chemo-imgs">
+        {['Kopfhaube02.png', 'Handschuh01.png', 'Fuessling03.png'].map((src, i) => <Img src={src} alt={c.chemoAlts[i]} width={300} />)}
+      </div>
+      {c.chemo.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .areas {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .dark {
+    color: var(--c-secondary);
+  }
+  .big {
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+  }
+  .sub {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    color: var(--c-primary);
+  }
+  .area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .area h3 {
+    color: var(--c-primary);
+  }
+  .area p {
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .info {
+    margin-top: 70px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    max-width: 900px;
+  }
+  .info > :global(.icon) {
+    color: #c0392b;
+    flex: none;
+  }
+  .info h3 {
+    color: var(--c-secondary);
+    font-size: 1.6rem;
+  }
+  .spaced {
+    margin-top: 80px;
+  }
+  .mt {
+    margin-top: 20px;
+  }
+  .tinted {
+    background: linear-gradient(180deg, #fff 0%, var(--c-tint) 50%, #fff 100%);
+  }
+  :global(.center-img) {
+    margin-inline: auto;
+    max-height: 520px;
+    width: auto;
+  }
+  .pnp {
+    margin-top: 60px;
+    max-width: 900px;
+  }
+  .chemo-imgs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 20px 0 40px;
+  }
+  .chemo-imgs :global(img) {
+    width: 220px;
+  }
+</style>

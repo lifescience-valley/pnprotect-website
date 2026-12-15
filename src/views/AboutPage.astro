@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import ContactMail from '../components/ContactMail.astro';
+import { type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const team = [
+  { img: 'timo-scaled.jpeg', name: 'Timo Papesch' },
+  { img: 'maja-scaled.jpeg', name: 'Maja Lehmann' },
+  { img: 'pascal.jpg', name: 'Pascal Saße' },
+  { img: 'nico-scaled.jpeg', name: 'Nicola Balbas' },
+];
+
+const c = de
+  ? {
+      title: 'Über uns',
+      sub: 'Innovativ. Effektiv. Menschenzentriert.',
+      roles: [
+        ['Gründer & CEO', 'B. Eng. Wirtschaftsingenieur Elektrotechnik, Erfinder, Leitung, Produktentwicklung'],
+        ['Gründerin & CTO', 'B. Sc. Medizintechnik, Zulassungs- und Qualitätsmanagement, Co-Creation'],
+        ['Gründer & CSO', 'M. Sc. med. phys. Klinische Forschung, Studienkoordination, Risikomanagement'],
+        ['Externer Berater', 'M. Sc. Betriebswirtschaftslehre, Marketing'],
+      ],
+      about: [
+        'Wir sind ein junges Medizintechnik-Startup aus Niedersachsen, das sich auf aktive Kühlprodukte mit kombinierter Kompression spezialisiert hat. PNProtect wurde als Gründungsprojekt des <a href="https://www.lzh.de/" target="_blank" rel="noopener">Laser Zentrums Hannover (LZH)</a> und <a href="https://nexster.de/" target="_blank" rel="noopener">NEXSTER</a>, dem Entrepreneurship-Center der Hochschule Hannover, ins Leben gerufen – mit dem Ziel, Ideen aus der Wissenschaft auf den Markt zu bringen.',
+        'Seitdem haben wir es uns zur Aufgabe gemacht, unsere Ideen weiter voranzutreiben und damit eine neue Art der Kühlung zu entwickeln.',
+      ],
+      whyTitle: 'Darum haben wir eine Langzeitkältetherapie entwickelt',
+      why: [
+        'Der Name PNProtect steht für „Polyneuropathie (PN) – Protect“ und zeigt die Ursprungsidee unseres Unternehmens: die Entwicklung einer aktiven Kühlung zur Prävention der chemotherapie-induzierten Polyneuropathie (CIPN).',
+        'Aufgrund eines akuten Anwendungsfalls haben wir nach einer Möglichkeit gesucht, während der Chemotherapie Hände und Füße über einen längeren Zeitraum aktiv herunterzukühlen und dadurch Nervenschädigungen vorzubeugen.',
+        'Unser Ziel war es, eine effektive und sichere Kältetherapie zu schaffen, die auch für längere Anwendungszeiten geeignet ist.',
+      ],
+      missionTitle: 'Unsere Mission',
+      mission: 'Wir haben es uns zur Aufgabe gemacht, die Beweglichkeit, Gesundheit und Lebensqualität durch unsere Kühlung nachhaltig zu verbessern. Dafür möchten wir die nächste Generation der Kühlung etablieren – eine Kühlung, die wirklich einen Unterschied macht.',
+      valuesTitle: 'Unsere Werte',
+      values: [
+        ['Innovativ', 'Wir entwickeln die nächste Generation der Kälteanwendung und lösen damit veraltete Kühlmethoden ab.'],
+        ['Effektiv', 'Unsere Langzeitkühlung ist auf besonders lange Anwendungszeiten ausgerichtet und soll damit eine effektivere Kühlung ermöglichen.'],
+        ['Menschenzentriert', 'Bei jeder Entwicklung steht der Mensch bei uns im Vordergrund. Die Gesundheit und das Wohlbefinden unserer Kunden stehen für uns immer an erster Stelle.'],
+      ],
+      valuesImg: 'Innovativ.effektiv.menschenzentriert.png',
+      contactTitle: 'Kontakt',
+      contact: 'Bei Fragen oder Unterstützungsbedarf freuen wir uns auf eine Nachricht und helfen gerne weiter.',
+    }
+  : {
+      title: 'About Us',
+      sub: 'Innovative. Effective. Human-centered.',
+      roles: [
+        ['Founder & CEO', 'B. Eng. Industrial Engineering (Electrical Engineering), inventor, leadership, product development'],
+        ['Co-founder & CTO', 'B. Sc. Medical Engineering, regulatory and quality management, co-creation'],
+        ['Co-founder & CSO', 'M. Sc. Medical Physics, clinical research, study coordination, risk management'],
+        ['External Advisor', 'M. Sc. Business Administration, marketing'],
+      ],
+      about: [
+        'We are a young medical technology startup from Lower Saxony specializing in active cooling products combined with compression. PNProtect was founded as a spin-off project of the <a href="https://www.lzh.de/" target="_blank" rel="noopener">Laser Zentrum Hannover (LZH)</a> and <a href="https://nexster.de/" target="_blank" rel="noopener">NEXSTER</a>, the entrepreneurship center of Hannover University of Applied Sciences and Arts, with the goal of bringing scientific ideas to the market.',
+        'Since then, we have made it our mission to further develop our ideas and create a new approach to cooling technology.',
+      ],
+      whyTitle: 'That is why we developed a long-term cold therapy',
+      why: [
+        'The name PNProtect stands for “polyneuropathy (PN) – protect” and reflects the original idea behind our company: the development of an active cooling system for the prevention of chemotherapy-induced peripheral neuropathy (CIPN).',
+        'Due to an acute clinical need, we searched for a way to actively cool the hands and feet over an extended period during chemotherapy, thereby helping to prevent nerve damage.',
+        'Our goal was to create an effective and safe cold therapy that is also suitable for extended application periods.',
+      ],
+      missionTitle: 'Our mission',
+      mission: 'We have made it our mission to sustainably improve mobility, health, and quality of life through our cooling technology. To achieve this, we aim to establish the next generation of cooling — cooling that truly makes a difference.',
+      valuesTitle: 'Our values',
+      values: [
+        ['Innovative', 'We are developing the next generation of cold application, thereby replacing outdated cooling methods.'],
+        ['Effective', 'Our long-term cooling is designed for particularly extended application times, thereby enabling more effective cooling.'],
+        ['Human-centered', 'In every development, the human being is at the center of what we do. The health and well-being of our customers are always our top priority.'],
+      ],
+      valuesImg: 'Innovativ.effektiv.menschenzentriert-en.png',
+      contactTitle: 'Contact',
+      contact: 'If you have any questions or need support, we look forward to your message and will be happy to help.',
+    };
+---
+
+<BaseLayout lang={lang} title={c.title}>
+  <PageHero title={c.title} subtitle={c.sub} />
+
+  <section class="section">
+    <div class="container">
+      <h2>{c.title}</h2>
+      {c.about.map((p) => <p set:html={p} />)}
+
+      <div class="team">
+        {
+          team.map((m, i) => (
+            <article class="member">
+              <Img src={m.img} alt={m.name} width={400} />
+              <h3>{m.name}</h3>
+              <p>
+                <strong>{c.roles[i][0]}</strong> – {c.roles[i][1]}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="container split">
+      <div>
+        <h2>{c.whyTitle}</h2>
+        {c.why.map((p) => <p>{p}</p>)}
+      </div>
+      <Img src="Chemotherapie-ai.png" alt="" width={700} class="blob-img" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse-mobile">
+      <Img src="Bewegung-Physio-ai.png" alt="" width={700} class="blob-img" />
+      <div>
+        <h2>{c.missionTitle}</h2>
+        <p>{c.mission}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="container split">
+      <div>
+        <h2>{c.valuesTitle}</h2>
+        {
+          c.values.map(([title, text]) => (
+            <div class="value">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <Img src={c.valuesImg} alt={c.sub} width={500} class="center-img" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{c.contactTitle}</h2>
+      <p>{c.contact}</p>
+      <ContactMail lang={lang} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .team {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+  }
+  .member {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+  }
+  .member :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+  }
+  .member h3 {
+    margin: 18px 16px 6px;
+  }
+  .member p {
+    margin: 0 18px;
+    font-size: 0.85rem;
+  }
+  .tinted {
+    background: var(--c-tint);
+  }
+  .tinted :global(.blob-img),
+  :global(.blob-img) {
+    border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+  }
+  .value h3 {
+    margin-bottom: 0.2em;
+  }
+  .narrow {
+    max-width: 720px;
+  }
+</style>

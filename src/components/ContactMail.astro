@@ -1,0 +1,96 @@
+---
+/**
+ * Vorgeschriebene E-Mail statt Kontaktformular: Die Vorschau zeigt Empfänger,
+ * Betreff und Text; der Button öffnet das E-Mail-Programm mit genau diesem Entwurf.
+ * Kein Server, kein JavaScript, keine Daten auf der Website.
+ */
+import { useTranslations, type Lang } from '../i18n';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** Betreff der E-Mail (Standard: allgemeine Anfrage) */
+  subject?: string;
+  /** Einleitungssatz nach der Anrede (Standard: allgemeine Frage) */
+  intro?: string;
+}
+const { lang, subject, intro } = Astro.props;
+const t = useTranslations(lang);
+
+const mailSubject = subject ?? t('mail.subject');
+const body = [
+  t('mail.greeting'),
+  '',
+  intro ?? t('mail.intro'),
+  '',
+  t('mail.placeholder'),
+  '',
+  t('mail.closing'),
+  t('mail.name'),
+].join('\n');
+
+const href = `mailto:${site.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+---
+
+<div class="mail">
+  <dl class="mail-head">
+    <div><dt>{t('mail.to')}</dt><dd>{site.email}</dd></div>
+    <div><dt>{t('mail.subjectLabel')}</dt><dd>{mailSubject}</dd></div>
+  </dl>
+  <p class="mail-body">{body}</p>
+  <a class="btn btn--accent" href={href}><Icon name="mail" /> {t('mail.cta')}</a>
+  <small>{t('mail.hint')} <a href={`mailto:${site.email}`}>{site.email}</a></small>
+</div>
+
+<style>
+  .mail {
+    display: grid;
+    gap: 14px;
+    background: #fff;
+    border: 2px solid var(--c-secondary);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-align: left;
+  }
+  .mail-head {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(34, 31, 55, 0.15);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+  }
+  .mail-head div {
+    display: flex;
+    gap: 8px;
+  }
+  dt {
+    color: var(--c-muted);
+    min-width: 62px;
+  }
+  dd {
+    margin: 0;
+    color: var(--c-secondary);
+    font-weight: 500;
+  }
+  .mail-body {
+    margin: 0;
+    white-space: pre-line;
+    font-size: 0.95rem;
+    color: var(--c-text);
+  }
+  .btn {
+    justify-content: center;
+    border-radius: 6px;
+  }
+  small {
+    color: var(--c-muted);
+    font-size: 0.78rem;
+    text-align: center;
+  }
+  small a {
+    color: inherit;
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import { getAlternatePath, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const href = getAlternatePath(Astro.url.pathname, other);
+---
+
+<a class="lang-switch" href={href} hreflang={other} lang={other} title={t('lang.switch')} aria-label={t('lang.switch')}>
+  {
+    other === 'en' ? (
+      <svg viewBox="0 0 60 30" width="26" height="16" aria-hidden="true">
+        <clipPath id="uk">
+          <path d="M0 0v30h60V0z" />
+        </clipPath>
+        <g clip-path="url(#uk)">
+          <path d="M0 0v30h60V0z" fill="#012169" />
+          <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6" />
+          <path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="3" />
+          <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10" />
+          <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6" />
+        </g>
+      </svg>
+    ) : (
+      <svg viewBox="0 0 5 3" width="26" height="16" aria-hidden="true">
+        <path d="M0 0h5v3H0z" />
+        <path d="M0 1h5v2H0z" fill="#D00" />
+        <path d="M0 2h5v1H0z" fill="#FFCE00" />
+      </svg>
+    )
+  }
+  <span>{other.toUpperCase()}</span>
+</a>
+
+<style>
+  .lang-switch {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(34, 31, 55, 0.18);
+    color: var(--c-secondary);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .lang-switch svg {
+    border-radius: 3px;
+  }
+  .lang-switch:hover {
+    color: var(--c-primary);
+  }
+</style>

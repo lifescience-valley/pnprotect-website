@@ -1,0 +1,81 @@
+---
+import Img from './Img.astro';
+import { type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const logos = [
+  ['hannoverimpuls-logo04.png', 'hannoverimpuls'],
+  ['Starting-Business01.png', 'Starting Business'],
+  ['SMINT01.png', 'SMINT'],
+  ['EXIST01.png', 'EXIST'],
+  ['LZH01.png', 'Laser Zentrum Hannover'],
+  ['Nexster01.png', 'NEXSTER'],
+  ['OHA01.png', 'OHA'],
+];
+---
+
+<section class="partner-band">
+  <svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,0 C250,90 450,90 600,50 C750,10 880,10 1000,40 L1000,0 Z" fill="#fff"></path>
+  </svg>
+  <div class="container">
+    <h2>
+      <a href={`mailto:${site.email}`}>
+        {lang === 'de' ? 'Werde Teil unserer Vision –' : 'Become part of our vision –'}<br />
+        {lang === 'de' ? 'wir suchen Partner und Investoren!' : 'We are looking for partners and investors!'}
+      </a>
+    </h2>
+    <ul class="logos">
+      {
+        logos.map(([src, alt]) => (
+          <li>
+            <Img src={src} alt={alt} width={150} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .partner-band {
+    position: relative;
+    background: var(--gradient);
+    color: #fff;
+    text-align: center;
+    padding: 150px 0 70px;
+  }
+  .wave {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 90px;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.5;
+    margin-bottom: 40px;
+  }
+  h2 a {
+    color: #fff;
+  }
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 26px;
+  }
+  .logos :global(img) {
+    width: 110px;
+    height: auto;
+  }
+</style>

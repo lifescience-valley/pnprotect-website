@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { routes, useTranslations, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <a href={routes.home[lang]} class="logo" aria-label="PNProtect – Home">
+        <Img src="Logo_pnprotect-03.png" alt="PNProtect" width={180} />
+      </a>
+      <h4>{t('footer.follow')}</h4>
+      <div class="social">
+        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size={18} /></a>
+        <a href={site.social.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+      </div>
+    </div>
+
+    <div>
+      <h4>{t('footer.contact')}</h4>
+      <ul class="contact">
+        <li><Icon name="pin" size={18} /> {site.address}</li>
+        <li><Icon name="mail" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <span>Copyright © {year} – {site.company}</span>
+    <nav aria-label="Rechtliches">
+      <a href={routes.privacy[lang]}>{t('footer.privacy')}</a> |
+      <a href={routes.terms[lang]}>{t('footer.terms')}</a> |
+      <a href={routes.imprint[lang]}>{t('footer.imprint')}</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-secondary);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 60px 0 30px;
+    font-size: 0.9rem;
+  }
+  .cols {
+    display: flex;
+    justify-content: center;
+    gap: clamp(40px, 10vw, 160px);
+    flex-wrap: wrap;
+  }
+  .logo :global(img) {
+    width: 170px;
+    filter: brightness(0) invert(1);
+    margin-bottom: 20px;
+  }
+  h4 {
+    color: #fff;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .social {
+    display: flex;
+    gap: 10px;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--c-primary);
+    color: #fff;
+  }
+  .social a:hover {
+    background: var(--c-accent);
+  }
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .contact :global(.icon) {
+    color: var(--c-accent);
+    flex: none;
+  }
+  .contact a,
+  .bottom a {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .contact a:hover,
+  .bottom a:hover {
+    color: var(--c-accent);
+  }
+  .bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+</style>

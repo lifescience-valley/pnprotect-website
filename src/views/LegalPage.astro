@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  slug: 'impressum' | 'datenschutzerklaerung' | 'agb';
+  title: string;
+}
+const { lang, slug, title } = Astro.props;
+const entry = await getEntry('legal', `${lang}/${slug}`);
+if (!entry) throw new Error(`Rechtstext fehlt: src/content/legal/${lang}/${slug}.md`);
+const { Content } = await render(entry);
+---
+
+<BaseLayout lang={lang} title={title}>
+  <PageHero title={title} />
+  <section class="section">
+    <div class="container prose narrow">
+      <Content />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 860px;
+  }
+</style>

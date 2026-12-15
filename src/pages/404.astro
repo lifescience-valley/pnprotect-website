@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout lang="de" title="Seite nicht gefunden">
+  <PageHero title="Seite nicht gefunden" subtitle="Page not found" />
+  <section class="section">
+    <div class="container" style="text-align:center">
+      <p>Die angeforderte Seite existiert leider nicht.</p>
+      <a class="btn" href="/">Zur Startseite</a>
+    </div>
+  </section>
+</BaseLayout>

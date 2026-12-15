@@ -1,0 +1,246 @@
+/* Schriften lokal eingebunden (kein Google-Fonts-Abruf → DSGVO-freundlich) */
+@import '@fontsource/varela-round/400.css';
+@import '@fontsource-variable/montserrat/index.css';
+@import '@fontsource-variable/inter/index.css';
+
+:root {
+  /* Markenfarben aus dem bisherigen Elementor-Kit */
+  --c-primary: #6978b9;
+  --c-primary-dark: #55639f;
+  --c-secondary: #221f37;
+  --c-text: #353535;
+  --c-muted: #69727d;
+  --c-accent: #5dbfbf;
+  --c-light: #f9f9f9;
+  --c-border: #e9e9e9;
+  --c-tint: #eaf6fb;
+  --gradient: linear-gradient(110deg, #6978b9 0%, #5f9fbd 55%, #5dbfbf 100%);
+
+  --font-head: 'Varela Round', 'Montserrat Variable', sans-serif;
+  --font-body: 'Montserrat Variable', system-ui, sans-serif;
+  --font-ui: 'Inter Variable', system-ui, sans-serif;
+
+  --radius: 24px;
+  --shadow: 0 10px 40px rgba(34, 31, 55, 0.08);
+  --container: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--c-text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--c-accent);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+  color: var(--c-primary);
+}
+h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+p {
+  margin: 0 0 1em;
+}
+strong {
+  font-weight: 600;
+}
+
+.container {
+  width: min(var(--container), 100% - 40px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(60px, 8vw, 110px);
+  position: relative;
+}
+
+.muted-title {
+  color: var(--c-muted);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--c-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.6em;
+  border-radius: 999px;
+  border: 0;
+  background: var(--c-primary);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover {
+  background: var(--c-accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn--accent {
+  background: var(--c-accent);
+}
+.btn--accent:hover {
+  background: var(--c-primary);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--c-primary);
+  box-shadow: inset 0 0 0 2px var(--c-primary);
+}
+.btn--outline:hover {
+  background: var(--c-primary);
+}
+.btn .icon {
+  width: 1em;
+  height: 1em;
+}
+
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.link-more .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* Raster */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+@media (max-width: 900px) {
+  .split,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .split--reverse-mobile > :first-child {
+    order: 2;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.rounded-img {
+  border-radius: var(--radius);
+}
+
+.badge-dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #c0392b;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.badge-dev .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Dekorative Kreise wie im Original */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--c-tint);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Fließtext aus Markdown (Rechtstexte) */
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--c-secondary);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+.prose h3 {
+  font-size: 1.3rem;
+}
+.prose h4 {
+  font-size: 1.05rem;
+}
+.prose ul {
+  padding-left: 1.2em;
+}
+.prose a {
+  word-break: break-word;
+}

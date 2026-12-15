@@ -1,0 +1,176 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { routes, productPath, useTranslations, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const current = Astro.url.pathname;
+
+const nav = [
+  { href: routes.home[lang], label: t('nav.home') },
+  { href: routes.products[lang], label: t('nav.products') },
+  { href: routes.business[lang], label: t('nav.business') },
+  { href: routes.about[lang], label: t('nav.about') },
+];
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a href={routes.home[lang]} class="logo" aria-label="PNProtect – Home">
+      <Img src="Logo_pnprotect-03.png" alt="PNProtect" width={180} loading="eager" />
+    </a>
+
+    <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label={t('nav.menu')}>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+
+    <nav id="main-nav" aria-label={t('nav.menu')}>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn shop" href={productPath(site.shopProductSlug, lang)}>{t('nav.shop')}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 15px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding-inline: 20px;
+  }
+  .bar {
+    max-width: 1060px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--c-border);
+    border-radius: 40px;
+    box-shadow: 0 6px 24px rgba(34, 31, 55, 0.1);
+    padding: 8px 12px 8px 24px;
+  }
+  .logo :global(img) {
+    width: 150px;
+    height: auto;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul a {
+    display: block;
+    padding: 6px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--c-secondary);
+    position: relative;
+  }
+  ul a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--c-accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  ul a:hover::after,
+  ul a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .shop {
+    padding: 0.55em 1.5em;
+  }
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--c-primary);
+    cursor: pointer;
+    padding: 6px;
+  }
+  .burger :global(.i-close) {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .burger {
+      display: block;
+    }
+    nav {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 20px;
+      right: 20px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: none;
+    }
+    .site-header.open nav {
+      display: flex;
+    }
+    .site-header.open :global(.i-open) {
+      display: none;
+    }
+    .site-header.open :global(.i-close) {
+      display: block;
+    }
+    ul {
+      flex-direction: column;
+    }
+    ul a {
+      padding: 10px 12px;
+      font-size: 1rem;
+    }
+    .shop {
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const burger = header?.querySelector('.burger');
+  burger?.addEventListener('click', () => {
+    const open = header!.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+</script>

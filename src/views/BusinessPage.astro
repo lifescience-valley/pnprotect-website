@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import ContactMail from '../components/ContactMail.astro';
+import { type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const c = de
+  ? {
+      title: 'Für Unternehmen',
+      sub: 'Gemeinsam für eine bessere<br/>Gesundheit.',
+      introTitle: 'Gemeinsam Gesundheit voranbringen',
+      intro: [
+        'Wir möchten gemeinsam mit medizinischen Einrichtungen und Vertriebspartnern zusammenarbeiten, um unsere innovativen Kälteanwendungen für möglichst viele Menschen zugänglich zu machen. Dabei schaffen wir flexible Möglichkeiten, moderne Kühltherapien sowohl für die Anwendung zu Hause als auch für den professionellen Einsatz bereitzustellen.',
+        'Hierfür bieten wir zwei unterschiedliche Kühlsysteme an: Das <strong>Kühlsystem Lite</strong> eignet sich ideal für die Anwendung im häuslichen Umfeld und ermöglicht es unseren Vertriebspartnern, ihren Kunden eine moderne und effektive Kühllösung für zu Hause anzubieten. Für den professionellen Einsatz in <strong>Kliniken, Praxen und Fitnesscentern</strong> bieten wir mit dem <strong>Thermosystem Pro</strong> eine vollständig automatisierte Kälteanwendung, die speziell auf die Anforderungen im professionellen Bereich abgestimmt ist.',
+      ],
+      businessImg: 'Business-03-ai.png',
+      infoTitle: 'Unsere Produkte',
+      info: 'Für sämtliche Produkte arbeiten wir derzeit an einer medizinischen Zertifizierung. Unser erstes Kühlprodukt, die Gelenkmanschette, kann jedoch bereits jetzt als Gesundheitsprodukt für eine angenehme und langfristige Kühlung eingesetzt werden. Sollten Sie hierzu Fragen haben, kontaktieren Sie uns gerne.',
+      cta: 'Jetzt anfragen',
+      liteTitle: 'Kühlsystem Lite',
+      liteLead: 'Das Kühlsystem Lite ist speziell für die Anwendung zu Hause konzipiert und ermöglicht Ihren Patienten eine moderne, effektive und komfortable Langzeitkühlung im Alltag.',
+      lite: [
+        'Das Kühlsystem Lite besteht aus einem Kühlgerät, den dazugehörigen Kühlakkus sowie einer aktiven Gelenkmanschette. Diese ist für die Anwendung am Kniegelenk, Ellenbogen und Sprunggelenk geeignet.',
+        'Die Manschette enthält ein spezielles aktives Kühlgel, das mithilfe des Kühlgeräts über einen längeren Zeitraum auf einer konstanten Temperatur gehalten wird. So wird eine gleichmäßige und langanhaltende Kühlung ermöglicht.',
+        'Das Kühlgel befindet sich in einem austauschbaren und waschbaren Stoffbezug, der eine hygienische Anwendung und eine einfache Reinigung gewährleistet. Darüber hinaus ist das System modular erweiterbar: Zukünftig werden weitere Bezüge für das Schulter- und Hüftgelenk erhältlich sein, die sich ebenfalls mit der Manschette kombinieren lassen und so zusätzliche Anwendungsmöglichkeiten eröffnen.',
+      ],
+      proTitle: 'Thermosystem Pro',
+      proLead: 'Das Thermosystem Pro eignet sich optimal für den Einsatz in Praxen, Fitnesscentern oder medizinischen Einrichtungen.',
+      pro: [
+        'Das System benötigt keine Kühlakkus und ermöglicht eine unkomplizierte, vollautomatisierte Langzeit-Kälte- und Wärmeanwendung. Durch den automatisierten Ablauf lässt sich der personelle Aufwand deutlich reduzieren. Dadurch können Sie Ihren Patienten einen erweiterten Behandlungsservice bieten und gleichzeitig Ihr Team spürbar entlasten.',
+        'Neben der langanhaltenden Kühlung bietet das Thermosystem Pro auch die Möglichkeit einer gezielten Wärmeanwendung. Am Thermogerät lassen sich Temperaturen im Bereich von 4 bis 45 °C sowie die gewünschte Anwendungsdauer individuell einstellen. So kann die Anwendung flexibel an die jeweiligen Bedürfnisse und Anforderungen angepasst werden.',
+      ],
+      contactLabel: 'Kontakt',
+      contactTitle: 'Haben Sie Fragen? Schreiben Sie uns – wir freuen uns auf Ihre Nachricht und helfen Ihnen gerne weiter.',
+      subject: 'Business-Anfrage über pnprotect.de',
+      mailIntro: 'ich melde mich im Namen von [Unternehmen / Einrichtung] und interessiere mich für eine Zusammenarbeit mit PNProtect:',
+    }
+  : {
+      title: 'For businesses',
+      sub: 'Together for better<br/>health.',
+      introTitle: 'Advancing health together',
+      intro: [
+        'We aim to collaborate with medical institutions and distribution partners to make our innovative cooling solutions accessible to as many people as possible. To achieve this, we offer flexible solutions that make modern cooling therapies available for both home use and professional applications.',
+        'For this purpose, we offer two different cooling systems: The <strong>Cooling system Lite</strong> is ideally suited for home use, allowing our distribution partners to offer their customers a modern and effective cooling solution for everyday use. For professional applications in <strong>clinics, medical practices and fitness centers</strong> the <strong>Thermo System Pro</strong> provides a fully automated cooling solution specifically designed to meet the requirements of professional environments.',
+      ],
+      businessImg: 'Business-03-ai-en.png',
+      infoTitle: 'Our products',
+      info: "We are currently working toward medical certification for all of our products. Our first product, the Joint Cooling Cuff, is already available as a wellness product, providing pleasant, long-lasting cooling. If you have any questions, please don't hesitate to contact us.",
+      cta: 'Request now',
+      liteTitle: 'Cooling system Lite',
+      liteLead: 'The Cooling System Lite is specifically designed for home use, providing your patients with modern, effective and comfortable long-term cooling for everyday use.',
+      lite: [
+        'The Cooling System Lite consists of a cooling unit, the corresponding cooling packs and an active joint cuff. The cuff is suitable for use on the knee, elbow and ankle joints.',
+        'The cuff contains a specially developed active cooling gel that is maintained at a constant temperature by the cooling unit over an extended period. This ensures consistent and long-lasting cooling.',
+        'The cooling gel is housed in a replaceable and washable fabric cover, ensuring hygienic use and easy cleaning. In addition, the system is modular and expandable: further covers for the shoulder and hip joints will be available in the future. These can also be combined with the cuff, offering additional application possibilities.',
+      ],
+      proTitle: 'Thermosystem Pro',
+      proLead: 'The Thermo System Pro is ideally suited for use in medical practices, fitness centers and healthcare facilities.',
+      pro: [
+        'The system does not require cooling packs and enables simple, fully automated long-term cooling and heat therapy. Its automated operation significantly reduces staff workload. This allows you to offer your patients an enhanced treatment service while providing noticeable relief for your team.',
+        'In addition to long-lasting cooling, the Thermo System Pro also offers targeted heat therapy. The temperature can be individually adjusted between 4 and 45°C, and the desired treatment duration can be set directly on the device. This allows the application to be flexibly tailored to individual needs and requirements.',
+      ],
+      contactLabel: 'Contact',
+      contactTitle: 'Do you have any questions? Write to us – we look forward to your message and will be happy to help you.',
+      subject: 'Business inquiry via pnprotect.de',
+      mailIntro: 'I am writing on behalf of [company / institution] and am interested in working with PNProtect:',
+    };
+---
+
+<BaseLayout lang={lang} title={c.title}>
+  <PageHero title={c.title} subtitle={c.sub} />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="dark">{c.introTitle}</h2>
+      <div class="split">
+        <Img src={c.businessImg} alt="" width={700} class="rounded-img" />
+        <div>
+          {c.intro.map((p) => <p set:html={p} />)}
+          <div class="btns">
+            <a class="btn" href="#Kuelsystem-lite">{c.liteTitle}</a>
+            <a class="btn" href="#thermo-pro">{c.proTitle}</a>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <Icon name="info" size={34} />
+        <div>
+          <h3>{c.infoTitle}</h3>
+          <p>{c.info}</p>
+          <a class="btn" href="#Business-Anfrage">{c.cta} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted" id="Kuelsystem-lite">
+    <div class="container split">
+      <div>
+        <h2>{c.liteTitle}</h2>
+        <p class="lead">{c.liteLead}</p>
+        {c.lite.map((p) => <p>{p}</p>)}
+        <a class="btn" href="#Business-Anfrage">{c.cta} <Icon name="arrow" /></a>
+      </div>
+      <Img src="Kuehlsystem-Lite.png" alt={c.liteTitle} width={560} />
+    </div>
+  </section>
+
+  <section class="section" id="thermo-pro">
+    <div class="container split split--reverse-mobile">
+      <Img src="Kompressor-Pro-02.png" alt={c.proTitle} width={420} class="center-img" />
+      <div>
+        <h2>{c.proTitle}</h2>
+        <p class="lead">{c.proLead}</p>
+        {c.pro.map((p) => <p>{p}</p>)}
+        <a class="btn" href="#Business-Anfrage">{c.cta} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="Business-Anfrage">
+    <div class="container narrow">
+      <h4>{c.contactLabel}</h4>
+      <h2>{c.contactTitle}</h2>
+      <ContactMail lang={lang} subject={c.subject} intro={c.mailIntro} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dark {
+    color: var(--c-secondary);
+  }
+  .btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .info {
+    margin-top: 80px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    max-width: 900px;
+  }
+  .info > :global(.icon) {
+    color: #c0392b;
+    flex: none;
+  }
+  .info h3 {
+    color: var(--c-secondary);
+    font-size: 1.6rem;
+  }
+  .tinted {
+    background: var(--c-tint);
+  }
+  .contact {
+    background: var(--c-light);
+  }
+  .narrow {
+    max-width: 720px;
+    text-align: center;
+  }
+  .narrow :global(form) {
+    text-align: left;
+  }
+  .contact h4 {
+    color: var(--c-accent);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+  }
+  .contact h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  }
+</style>

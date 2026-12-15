@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import ContactMail from '../components/ContactMail.astro';
+import { type Lang } from '../i18n';
+import { site } from '../data/site';
+import type { Product } from '../data/products';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+}
+const { lang, product: p } = Astro.props;
+const de = lang === 'de';
+const title = p.title[lang];
+
+const c = de
+  ? {
+      cta: p.kind === 'rent' ? 'Jetzt mieten' : 'Jetzt kaufen',
+      ctaHint: 'Sie werden zur Buchung in unseren Shop weitergeleitet.',
+      sale: 'Angebot!',
+      descTitle: 'Beschreibung',
+      scopeTitle: 'Lieferumfang:',
+      scope: ['Kühlsystem Lite', 'Gelenkmanschette (geeignet für Knie, Ellenbogen und Sprunggelenk)', '6x Kühlakkus', 'Netzstecker', 'Anleitung'],
+      howTitle: 'So funktioniert die Kühlung:',
+      how: [
+        'Das Kühlsystem Lite wird mit kaltem Leitungswasser und den beiliegenden Kühlakkus befüllt. Anschließend wird die Gelenkmanschette über den Wasserschnellverschluss mit dem Kühlsystem verbunden und die Kälteanwendung kann gestartet werden. Die vollständig verstellbare Manschette eignet sich für einen Umfang von bis zu 70 cm. Bei Bedarf können zusätzliche 30 cm lange Verlängerungsbänder mitbestellt werden.',
+        'Das integrierte Gel sorgt über mehrere Stunden für eine besonders gleichmäßige und konstante Kühlung und eignet sich dadurch ideal für eine kontrollierte Anwendung.',
+      ],
+      bookingTitle: 'So funktioniert die Buchung:',
+      booking: [
+        'Wähle im Buchungsfeld ein Start- und Enddatum aus. Bitte beachte dabei die Mindestbuchungsdauer von 14 Tagen und die Lieferdauer von 4 Tagen.',
+        'Nach deiner Buchungsanfrage bearbeiten wir diese innerhalb eines Werktages und versenden das Produkt in einer wiederverwendbaren Versandbox. Der Versand erfolgt per DHL und dauert in der Regel bis zu 3 Werktage.',
+        `Sollte deine Lieferung nicht innerhalb dieses Zeitraums eintreffen, kontaktiere uns bitte per E-Mail unter <a href="mailto:${site.email}">${site.email}</a>. Deine Buchungsdauer wird in diesem Fall entsprechend der Verzögerung verlängert.`,
+        'Nach Ablauf der Buchungszeit sende das Kühlsystem Lite einfach in der mitgelieferten Versandbox zurück. Du erhältst rechtzeitig eine E-Mail mit dem entsprechenden Retourenlabel.',
+        'Bring das Paket zu einer DHL-Filiale in deiner Nähe und gib es dort unter Vorlage des Retourenlabels ab.',
+        `Wenn du die Buchung verlängern möchtest, sende uns bitte ebenfalls eine Anfrage an <a href="mailto:${site.email}">${site.email}</a>.`,
+        '<strong>Hinweis:</strong> Aktuell ist eine Buchung ausschließlich innerhalb Deutschlands möglich.',
+      ],
+      questions: 'Fragen zum Produkt?',
+      perDayOld: 'Ursprünglicher Preis',
+    }
+  : {
+      cta: p.kind === 'rent' ? 'Rent now' : 'Buy now',
+      ctaHint: 'You will be redirected to our shop to complete your booking.',
+      sale: 'Sale!',
+      descTitle: 'Description',
+      scopeTitle: 'Scope of delivery:',
+      scope: ['Cooling system Lite', 'Cooling Cuff (suitable for use on the knee, elbow, and ankle)', '6× Cooling Pack', 'Power adapter', 'User manual'],
+      howTitle: 'How the cooling works:',
+      how: [
+        'The Lite cooling system is filled with cold tap water and the included ice packs. The joint cuff is then connected to the cooling system via the quick-connect water coupling, and the cold therapy session can begin. The fully adjustable cuff is suitable for circumferences of up to 70 cm (27.6 inches). If needed, additional 30 cm (11.8 inch) extension straps can be ordered separately.',
+        'The integrated gel provides exceptionally even and consistent cooling for several hours, making it ideal for controlled use.',
+      ],
+      bookingTitle: 'How booking works:',
+      booking: [
+        'Select a start and end date in the booking form. Please note the minimum booking period of 14 days and a delivery time of 4 days.',
+        'After receiving your booking request, we will process it within one working day and ship the product in a reusable shipping box. Delivery is handled by DHL and usually takes up to 3 working days.',
+        `If your delivery does not arrive within this period, please contact us by email at <a href="mailto:${site.email}">${site.email}</a>. In this case, your booking period will be extended accordingly to account for the delay.`,
+        'After the booking period ends, simply return Cooling system Lite in the provided shipping box. You will receive the return label via email in due time.',
+        'Take the parcel to a nearby DHL branch and hand it in using the return label.',
+        `If you would like to extend your booking, please also send a request to <a href="mailto:${site.email}">${site.email}</a>.`,
+        '<strong>Note:</strong> Rentals are currently available within Germany only.',
+      ],
+      questions: 'Questions about the product?',
+      perDayOld: 'Original price',
+    };
+---
+
+<BaseLayout lang={lang} title={title} description={p.short[lang].slice(0, 155)}>
+  <section class="section product">
+    <div class="container split top">
+      <div class="gallery">
+        {p.sale && <span class="sale">{c.sale}</span>}
+        <div class="main">
+          {p.images.map((src, i) => <div class:list={['slide', { active: i === 0 }]} data-index={i}><Img src={src} alt={`${title} – ${i + 1}`} width={700} loading={i === 0 ? 'eager' : 'lazy'} /></div>)}
+        </div>
+        <div class="thumbs">
+          {
+            p.images.map((src, i) => (
+              <button class:list={{ active: i === 0 }} data-index={i} aria-label={`${title} – ${i + 1}`}>
+                <Img src={src} alt="" width={120} />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="summary">
+        <h1>{title}</h1>
+        <p class="price">
+          {p.oldPrice && <del aria-label={c.perDayOld}>{p.oldPrice[lang]}</del>}
+          <ins>{p.price[lang]}</ins>
+        </p>
+        <p>{p.short[lang]}</p>
+        {
+          p.options && (
+            <p class="options">
+              <strong>{p.options[lang].label}:</strong> {p.options[lang].values.join(' · ')}
+            </p>
+          )
+        }
+        <a class="btn cta" href={p.checkoutUrl[lang]}>{c.cta} <Icon name="arrow" /></a>
+        <small class="hint">{c.ctaHint}</small>
+        {
+          p.notes && (
+            <ul class="notes">
+              {p.notes[lang].map((n, i) => (
+                <li>
+                  <Icon name={i === 0 ? 'clock' : 'truck'} size={18} />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    p.kind === 'rent' && (
+      <section class="section booking">
+        <div class="container">
+          <h4>{c.bookingTitle}</h4>
+          {c.booking.map((t) => <p set:html={t} />)}
+          <Img src="Versand11.png" alt="" width={800} class="center-img" />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section desc">
+    <div class="container split top">
+      <div>
+        <h2>{c.descTitle}</h2>
+        <h4>{c.scopeTitle}</h4>
+        <ul>{c.scope.map((s) => <li>{s}</li>)}</ul>
+        <h4>{c.howTitle}</h4>
+        {c.how.map((t) => <p>{t}</p>)}
+      </div>
+      <div class="card">
+        <h3>{c.questions}</h3>
+        <ContactMail lang={lang} subject={title} intro={lang === 'de' ? `ich interessiere mich für „${title}“ und habe folgende Frage:` : `I am interested in "${title}" and have the following question:`} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .product {
+    padding-top: 150px;
+  }
+  .top {
+    align-items: start;
+  }
+  .gallery {
+    position: relative;
+  }
+  .sale {
+    position: absolute;
+    z-index: 2;
+    left: -10px;
+    top: -10px;
+    background: #77a464;
+    color: #fff;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+  .main {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--c-light);
+    aspect-ratio: 1;
+    display: grid;
+  }
+  .slide {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .slide.active {
+    opacity: 1;
+  }
+  .slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .thumbs button {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 0;
+    background: var(--c-light);
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0.6;
+  }
+  .thumbs button.active,
+  .thumbs button:hover {
+    border-color: var(--c-primary);
+    opacity: 1;
+  }
+  .thumbs :global(img) {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.4vw, 2.7rem);
+  }
+  .price {
+    font-family: var(--font-ui);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--c-primary);
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .price del {
+    color: var(--c-muted);
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+  .price ins {
+    text-decoration: none;
+  }
+  .options {
+    font-size: 0.92rem;
+  }
+  .cta {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    padding: 0.85em 2em;
+  }
+  .hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--c-muted);
+    font-size: 0.78rem;
+  }
+  .notes {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+  }
+  .notes li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .notes :global(.icon) {
+    color: var(--c-primary);
+  }
+  h4 {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--c-secondary);
+    font-size: 1.15rem;
+    margin-top: 1.4em;
+  }
+  .booking {
+    background: var(--c-light);
+  }
+  .booking :global(.center-img) {
+    margin-top: 30px;
+  }
+  .desc ul {
+    padding-left: 1.2em;
+  }
+  .card h3 {
+    margin-bottom: 0.4em;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.gallery').forEach((g) => {
+    const slides = [...g.querySelectorAll<HTMLElement>('.slide')];
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.thumbs button')];
+    thumbs.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.index);
+        slides.forEach((s, j) => s.classList.toggle('active', i === j));
+        thumbs.forEach((t, j) => t.classList.toggle('active', i === j));
+      }),
+    );
+  });
+</script>

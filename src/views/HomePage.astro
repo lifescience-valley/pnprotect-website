@@ -1,0 +1,674 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import ContactMail from '../components/ContactMail.astro';
+import PartnerBand from '../components/PartnerBand.astro';
+import { productPath, routes, useTranslations, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const de = lang === 'de';
+const shop = productPath(site.shopProductSlug, lang);
+
+const c = de
+  ? {
+      heroTitle: 'Erlebe die Vorteile einer langanhaltenden <br/>Kälteanwendung.',
+      heroList: ['Langzeitkühlung', 'Schnelle Lieferung', 'Nur 5€ am Tag*'],
+      heroNote: 'Mindestmietdauer 14 Tage,<br/>zzgl. Versandkosten',
+      introTitle: 'Kälteanwendung neu gedacht!',
+      introSub: 'Aktive Kühlung, die spürbar in die Tiefe geht.',
+      features: [
+        ['Langzeitkühlung', 'Konstante Kühlung über mehrere Stunden – ohne Kältespitzen oder Temperaturschwankungen.'],
+        ['Zuverlässige Kühlung', 'Unterbrechungsfrei und gleichmäßig, dank des aktiven Kältegels, das sich optimal der Körperform anpasst.'],
+        ['Hoher Tragekomfort', 'Der austauschbare Stoffbezug sorgt für mehr Komfort und eine sanfte Kompression.'],
+        ['Innovatives Design', 'Universell einsetzbare Manschette für Knie-, Ellenbogen- und Sprunggelenke.'],
+      ],
+      bodyImg: 'Mensch-repeat-03.png',
+      dailyImg: 'Taegliche-Kuehlung03-png-2.png',
+      dailyAlt: 'Für eine wohltuende tägliche Kühlung: für den täglichen Einsatz, Knie, Ellenbogen, Sprunggelenk',
+      howTitle: 'Wie wende ich die Kühlung an?',
+      steps: [
+        ['clock', 'Vorbereitung', 'Vor der Anwendung die Kühlakkus mindestens 4 Stunden einfrieren und 2 Liter Leitungswasser im Kühlschrank auf 8–10 °C herunterkühlen.', 'Vorbereitung.png'],
+        ['waves', 'Kühlbehälter befüllen', 'Das kalte Wasser, sowie die Kühlpacks in den isolierten Kühlbehälter geben.', 'Kuehlbehaelte_befuellen-06.png'],
+        ['check', 'Manschette anlegen', 'Die Manschette kann nun am Gelenk angelegt werden und die mehrstündige Kälteanwendung kann beginnen.', 'Anleitung_Manschette-anlegen_original.png'],
+      ],
+      intervalTitle: 'Intervallkühlung',
+      intervalSub: 'Taste dich Schritt für Schritt an die optimale Kühlung für dein Wohlbefinden heran.',
+      interval: [
+        ['clock', 'Kühlphase', 'Für ca. 20–30 Minuten aktiv kühlen.'],
+        ['pause', 'Pause', 'Eine kurze Kühlpause einlegen.'],
+        ['repeat', 'Wiederholen', 'Bei Bedarf wiederholen.'],
+      ],
+      constTitle: 'Konstante Temperatur',
+      constText: [
+        'Die Kühlleistung der Kühlmanschette wurde über einen Zeitraum von fünf Stunden bei einer Umgebungstemperatur von ca. 21 °C getestet. Die Temperatur wurde dabei in einminütigen Abständen gemessen.',
+        'Für den Test wurde der Kühlbehälter mit sechs Kühlakkus und kaltem Leitungswasser auf etwa Kühlschranktemperatur befüllt. Bereits nach fünf Minuten sank die Temperatur der Manschette unter 16 °C. Nach rund 15 Minuten erreichte sie einen stabilen Temperaturbereich von 11–12 °C.',
+        'Die Manschette hielt diese angenehme Kühltemperatur rund 3,5 Stunden lang konstant. Danach stieg die Temperatur nur langsam an und lag nach insgesamt fünf Stunden noch bei 12,5 °C.',
+      ],
+      evenTitle: 'Gleichmäßige Kühlung',
+      evenText: [
+        'Die tatsächliche Kühlleistung wird nicht allein dadurch bestimmt, wie kalt eine Manschette wird – entscheidend ist auch, wie effektiv die Kälte dem Körper Wärme entziehen kann.',
+        'Viele herkömmliche Kühlmanschetten hinterlassen insbesondere im Bereich komplexer Gelenke kleine Luftspalte zwischen dem Kühlelement und der Haut. Diese Luftpolster wirken isolierend, was zu einer ungleichmäßigen Temperaturverteilung und einer verringerten Kühlwirkung führt.',
+      ],
+      heatImg: 'Waermebild-de01-1.png',
+      faqImg: 'Support-Mail.png',
+      faq: [
+        ['Wie lange sollte die Kühlung angewendet werden?', 'Das Kälteempfinden und die Art und Weise, wie der Körper auf die Kälte reagiert, sind sehr unterschiedlich. Wir empfehlen, sich an die optimale Dauer der Langzeitkälteanwendung heranzutasten. Eine sehr gute Methode ist dafür die Intervallkühlung: Die Kühlung für ca. 20 – 30 Minuten anwenden, gefolgt von einer kurzen Pause, und das Ganze bei Bedarf wiederholen.'],
+        ['Wie laut ist das Gerät?', 'Das Gerät arbeitet besonders leise und liegt im Betrieb bei unter 50 dB.'],
+        ['Wie oft sollte ich täglich kühlen?', 'Wir empfehlen mindestens eine Anwendung pro Tag. Bei Bedarf kann die Kühlung jedoch auch mehrmals täglich verwendet werden.'],
+        ['Kann ich mich mit der Manschette bewegen?', 'Ja, das ist problemlos möglich. Die Manschette ermöglicht ausreichend Bewegungsfreiheit während der Anwendung.'],
+      ],
+      moreTitle: 'Weitere Fragen?',
+      moreSub: 'Dann schreib uns gerne eine Mail.',
+      reviewsTitle: 'Das sagen unsere Kunden',
+      reviews: [
+        'Die Kühlung am Kniegelenk war sehr angenehm. Ich würde die Kühlung jederzeit weiterempfehlen!',
+        'Ich habe die Kühlung jeden Tag drei Stunden verwendet und kann sagen, dass sie mir sehr geholfen hat. Anders als bei Kühlpacks blieb die Temperatur dabei immer gleich.',
+        'Ich habe die Kühlung über zwei Wochen täglich benutzt und konnte sie optimal in meinen Alltag integrieren. Dabei war die Handhabung sehr einfach. Sehr zu empfehlen!',
+        'Im Vergleich zu herkömmlichen Kühlpacks war die Kühlung deutlich komfortabler. Kein ständiges Nachkühlen und eine gleichbleibende Temperatur.',
+      ],
+      nextImg: 'Naechste-Generation-Kaelteanwendung.png',
+      nextAlt: 'Die nächste Generation der Kälteanwendung',
+    }
+  : {
+      heroTitle: 'Experience the benefits of long-lasting <br/>cold therapy.',
+      heroList: ['Long-term cooling', 'Fast delivery', 'Only €5 per day*'],
+      heroNote: 'Minimum rental: 14 days,<br/>plus shipping costs',
+      introTitle: 'Cold therapy, reimagined!',
+      introSub: 'Active cooling that noticeably goes deep.',
+      features: [
+        ['Long-term cooling', 'Consistent cooling for several hours – without temperature spikes or fluctuations.'],
+        ['Reliable cooling', "Uninterrupted and even, thanks to the active cooling gel that conforms perfectly to the body's shape."],
+        ['High level of comfort', 'The interchangeable fabric cover provides enhanced comfort and gentle compression.'],
+        ['Innovative Design', 'Universal cuff for use with knee, elbow, and ankle joints.'],
+      ],
+      bodyImg: 'Mensch-repeat-03-eng-1.png',
+      dailyImg: 'Taegliche-Kuehlung03-png-eng.png',
+      dailyAlt: 'For soothing daily cooling: for everyday use, knee, elbow, ankle',
+      howTitle: 'How do I apply the cooling?',
+      steps: [
+        ['clock', 'Preparation', 'Before use, freeze the ice packs for at least 4 hours and chill 2 liters of tap water in the refrigerator to 8–10°C.', 'Vorbereitung.png'],
+        ['waves', 'Fill the cooling container', 'Pour the cold water into the insulated cooling container, then add the ice packs.', 'Kuehlbehaelte_befuellen-06.png'],
+        ['check', 'Apply the cuff', 'The cuff can now be applied to the joint and the multi-hour cold therapy can begin.', 'Anleitung_Manschette-anlegen_original.png'],
+      ],
+      intervalTitle: 'Intermittent cooling',
+      intervalSub: 'Gradually find your optimal cooling level for your comfort and well-being, step by step.',
+      interval: [
+        ['clock', 'Cooling phase', 'Actively cool for approximately 20–30 minutes.'],
+        ['pause', 'Break', 'Take a short break from cooling.'],
+        ['repeat', 'Repeat', 'Repeat as needed.'],
+      ],
+      constTitle: 'Constant temperature',
+      constText: [
+        'The cooling performance of the cooling sleeve was tested over a period of five hours at an ambient temperature of approximately 21°C. The temperature was measured at one-minute intervals.',
+        'For the test, the cooling container was filled with six ice packs and cold tap water at approximately refrigerator temperature. Within just five minutes, the sleeve temperature dropped below 16°C. After around 15 minutes, it reached a stable temperature range of 11–12°C.',
+        'The sleeve maintained this comfortable cooling temperature consistently for around 3.5 hours. After that, the temperature increased only gradually, reaching just 12.5°C after a total of five hours.',
+      ],
+      evenTitle: 'Even cooling',
+      evenText: [
+        'The actual cooling performance is not determined solely by how cold a wrap gets – what also matters is how effectively the cold can draw heat away from the body.',
+        'Many conventional cooling cuffs leave small air gaps between the cooling element and the skin, particularly around complex joint structures. These air pockets act as insulating layers, resulting in uneven temperature distribution and reduced cooling efficiency.',
+      ],
+      heatImg: 'Warmebild-eng01.png',
+      faqImg: 'Support-Mail-en.png',
+      faq: [
+        ['How long should the cooling treatment be applied?', 'The sensation of cold and the way the body responds to it vary from person to person. We recommend gradually finding the optimal duration for extended cold therapy. Interval cooling is an excellent approach: apply the cooling for approximately 20–30 minutes, followed by a short break, and repeat as needed.'],
+        ['How loud is the device?', 'The system operates quietly, with a noise level below 50 dB during operation.'],
+        ['How often should I apply cooling per day?', 'We recommend using the cooling system at least once a day. If needed, it can also be used several times a day.'],
+        ['Can I move with the cuff?', 'Yes, that is easily possible. The cuff allows for sufficient freedom of movement during use.'],
+      ],
+      moreTitle: 'Any other questions?',
+      moreSub: 'Then feel free to send us an email.',
+      reviewsTitle: 'What Our Customers Say',
+      reviews: [
+        'The cooling on the knee joint was very pleasant. I would recommend the cooling any time!',
+        'I used the cooling system for three hours every day, and I can say that it helped me a lot. Unlike ice packs, it maintained a consistent temperature throughout.',
+        'I used the cooling system daily for over two weeks and was able to integrate it optimally into my daily routine. The handling was very easy. Highly recommended!',
+        'Compared to traditional cooling packs, the cooling was significantly more comfortable. No constant re-cooling and a consistent temperature.',
+      ],
+      nextImg: 'The-next-generation-of-cold-therapy.png',
+      nextAlt: 'The next generation of cold therapy',
+    };
+
+const slides = ['Knie-Produkt.png', 'Ankle-Produkt-scaled.png', 'Ellenbogen-Produkt.jpg'];
+---
+
+<BaseLayout lang={lang} title="PNProtect">
+  <!-- Hero mit Bild-Slideshow -->
+  <section class="hero">
+    <div class="slides" aria-hidden="true">
+      {slides.map((s, i) => <Img src={s} width={1920} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
+    </div>
+    <div class="container hero-inner">
+      <h1 set:html={c.heroTitle} />
+      <ul class="hero-list">
+        {c.heroList.map((item, i) => <li class:list={{ strong: i === 2 }}><Icon name="check" size={20} />{item}</li>)}
+      </ul>
+      <a class="btn" href={shop}>{t('nav.shop')} <Icon name="arrow" /></a>
+      <p class="hero-note" set:html={c.heroNote} />
+    </div>
+    <svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C150,100 350,100 500,70 C650,40 850,20 1000,60 L1000,100 L0,100 Z" fill="#fff"></path>
+    </svg>
+  </section>
+
+  <!-- Kälteanwendung neu gedacht -->
+  <section class="section intro">
+    <div class="blob" style="width:900px;height:900px;left:-300px;top:-200px"></div>
+    <div class="container">
+      <h2>{c.introTitle}</h2>
+      <p class="lead">{c.introSub}</p>
+      <div class="split">
+        <button class="video-trigger" data-video="/media/Anleitung.mp4" aria-label={t('video.play')}>
+          <Img src={c.bodyImg} alt="" width={900} />
+          <span class="play"><Icon name="play" size={26} /><span>{t('video.play')}</span></span>
+        </button>
+        <div>
+          <ul class="features">
+            {
+              c.features.map(([title, text]) => (
+                <li>
+                  <Icon name="check" size={28} />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="link-more" href={`${routes.products[lang]}#Gelenke`}>{t('more')} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="daily container">
+    <Img src={c.dailyImg} alt={c.dailyAlt} width={1400} sizes="(max-width: 1180px) 100vw, 1180px" />
+  </section>
+
+  <!-- Anleitung -->
+  <section class="section how">
+    <div class="container">
+      <h2 class="muted-title">{c.howTitle}</h2>
+      <div class="grid-3">
+        {
+          c.steps.map(([icon, title, text, img]) => (
+            <article class="card step">
+              <Icon name={icon as any} size={36} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Img src={img} alt="" width={400} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Intervallkühlung -->
+  <section class="interval">
+    <div class="container">
+      <h2>{c.intervalTitle}</h2>
+      <p class="lead">{c.intervalSub}</p>
+      <div class="interval-panel">
+        {
+          c.interval.map(([icon, title, text]) => (
+            <div>
+              <span class="ring"><Icon name={icon as any} size={32} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Messergebnisse -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <Img src="Figure_2.1.png" alt={de ? 'Temperaturverlauf der Manschette über fünf Stunden' : 'Temperature profile of the cuff over five hours'} width={800} />
+        <div>
+          <h2>{c.constTitle}</h2>
+          {c.constText.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div class="split even">
+        <div>
+          <h2>{c.evenTitle}</h2>
+          {c.evenText.map((p) => <p>{p}</p>)}
+        </div>
+        <Img src={c.heatImg} alt={de ? 'Wärmebild: PNProtect im Vergleich zu anderen Marken' : 'Thermal image: PNProtect compared to other brands'} width={800} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + Kontakt -->
+  <section class="section faq-contact">
+    <div class="blob" style="width:700px;height:700px;right:-200px;top:0"></div>
+    <div class="container split top">
+      <div>
+        <h2 class="center">FAQ</h2>
+        <Img src={c.faqImg} alt="Support" width={400} class="faq-img rounded-img" />
+        <div class="faq">
+          {
+            c.faq.map(([q, a], i) => (
+              <details open={i === 0}>
+                <summary><Icon name="plus" size={16} />{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <div id="kontakt">
+        <h2 class="center big">{c.moreTitle}</h2>
+        <p class="center lead">{c.moreSub}</p>
+        <ContactMail lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Kundenstimmen -->
+  <section class="section reviews">
+    <div class="container split">
+      <div>
+        <h2 class="muted-title">{c.reviewsTitle}</h2>
+        <div class="quotes" data-rotator>
+          {c.reviews.map((r, i) => <blockquote class:list={{ active: i === 0 }}>{r}</blockquote>)}
+        </div>
+        <div class="dots" aria-hidden="true">{c.reviews.map((_, i) => <span class:list={{ active: i === 0 }} />)}</div>
+      </div>
+      <div class="next-gen">
+        <Img src={c.nextImg} alt={c.nextAlt} width={360} />
+      </div>
+    </div>
+  </section>
+
+  <PartnerBand lang={lang} />
+
+  <dialog class="video-dialog">
+    <button class="close" aria-label={t('video.close')}><Icon name="close" /></button>
+    <video controls preload="none" controlslist="nodownload" playsinline></video>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100vh, 860px);
+    display: flex;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+    background: var(--c-secondary);
+  }
+  .slides,
+  .slides :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slides :global(img) {
+    opacity: 0;
+    animation: slide 30s infinite;
+  }
+  .slides :global(img:nth-child(2)) {
+    animation-delay: 10s;
+  }
+  .slides :global(img:nth-child(3)) {
+    animation-delay: 20s;
+  }
+  .slides::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 20, 35, 0.55) 0%, rgba(20, 20, 35, 0.2) 50%, transparent 75%);
+  }
+  @keyframes slide {
+    0% { opacity: 0; transform: translateX(4%); }
+    4% { opacity: 1; transform: translateX(0); }
+    33% { opacity: 1; transform: translateX(0); }
+    37% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .slides :global(img:first-child) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slides :global(img) { animation: none; }
+  }
+  .hero-inner {
+    position: relative;
+    padding: 140px 0 160px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    max-width: 680px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+  .hero-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: grid;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 1.15rem;
+  }
+  .hero-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-list :global(.icon) {
+    color: var(--c-accent);
+  }
+  .hero-list .strong {
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .hero-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 90px;
+  }
+
+  .intro {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .video-trigger {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    gap: 4px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--c-secondary);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    align-content: center;
+    transition: transform 0.2s;
+  }
+  .video-trigger:hover .play {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 22px;
+  }
+  .features li {
+    display: flex;
+    gap: 16px;
+  }
+  .features :global(.icon) {
+    color: var(--c-primary);
+    flex: none;
+    margin-top: 2px;
+  }
+  .features h3 {
+    margin-bottom: 0.25em;
+    font-size: 1.35rem;
+  }
+  .features p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .daily :global(img) {
+    width: 100%;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+  }
+  .step :global(.icon) {
+    color: var(--c-primary);
+    margin-bottom: 14px;
+  }
+  .step h3 {
+    color: var(--c-primary);
+  }
+  .step p {
+    font-size: 0.9rem;
+    flex: 1;
+  }
+  .step :global(img) {
+    margin: 10px auto 0;
+    max-height: 220px;
+    width: auto;
+  }
+
+  .interval-panel {
+    margin-top: 30px;
+    background: var(--c-tint);
+    border-radius: 120px;
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 20px;
+  }
+  .ring {
+    display: inline-grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--c-primary);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .interval-panel h3 {
+    font-size: 1.15rem;
+  }
+  .interval-panel p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    .interval-panel {
+      grid-template-columns: 1fr;
+      border-radius: 40px;
+    }
+  }
+
+  .even {
+    margin-top: 80px;
+  }
+
+  .faq-contact {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .top {
+    align-items: start;
+  }
+  .center {
+    text-align: center;
+  }
+  .big {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+  }
+  .faq-contact :global(.faq-img) {
+    margin: 0 auto 24px;
+    width: 300px;
+  }
+  .faq {
+    border: 1px solid var(--c-border);
+    background: #fff;
+  }
+  details + details {
+    border-top: 1px solid var(--c-border);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--c-secondary);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary :global(.icon) {
+    transform: rotate(45deg);
+  }
+  summary :global(.icon) {
+    transition: transform 0.2s;
+    flex: none;
+  }
+  details p {
+    padding: 0 18px 16px;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .quotes {
+    position: relative;
+    min-height: 140px;
+  }
+  blockquote {
+    margin: 0;
+    font-style: italic;
+    color: var(--c-muted);
+    font-size: 1.05rem;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  blockquote.active {
+    opacity: 1;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-border);
+  }
+  .dots span.active {
+    background: var(--c-primary);
+  }
+  .next-gen {
+    display: flex;
+    justify-content: center;
+  }
+  .next-gen :global(img) {
+    width: 260px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+  }
+
+  .video-dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: min(90vw, 760px);
+  }
+  .video-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  .video-dialog video {
+    width: 100%;
+    border-radius: 12px;
+  }
+  .video-dialog .close {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    z-index: 1;
+    border: 0;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  // Video-Lightbox
+  const dialog = document.querySelector<HTMLDialogElement>('.video-dialog');
+  const video = dialog?.querySelector('video');
+  document.querySelectorAll<HTMLButtonElement>('.video-trigger').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (!dialog || !video) return;
+      video.src = btn.dataset.video ?? '';
+      dialog.showModal();
+      video.play().catch(() => {});
+    }),
+  );
+  const closeVideo = () => {
+    video?.pause();
+    dialog?.close();
+  };
+  dialog?.querySelector('.close')?.addEventListener('click', closeVideo);
+  dialog?.addEventListener('click', (e) => e.target === dialog && closeVideo());
+  dialog?.addEventListener('close', () => video?.pause());
+
+  // Kundenstimmen rotieren
+  document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((box) => {
+    const quotes = [...box.querySelectorAll('blockquote')];
+    const dots = [...(box.nextElementSibling?.querySelectorAll('span') ?? [])];
+    let i = 0;
+    setInterval(() => {
+      quotes[i].classList.remove('active');
+      dots[i]?.classList.remove('active');
+      i = (i + 1) % quotes.length;
+      quotes[i].classList.add('active');
+      dots[i]?.classList.add('active');
+    }, 6000);
+  });
+</script>

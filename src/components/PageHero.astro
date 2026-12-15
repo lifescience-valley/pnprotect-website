@@ -1,0 +1,61 @@
+---
+/** Farbverlaufs-Kopfbereich der Unterseiten mit Wellen-Abschluss (wie im Elementor-Original). */
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+const { title, subtitle } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="shapes" aria-hidden="true"></div>
+  <div class="container inner">
+    <h1>{title}</h1>
+    {subtitle && <p set:html={subtitle} />}
+  </div>
+  <svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7c23.6,2.1,48.7,3.5,103.4-2.5c54.7-6,106.2-25.6,106.2-25.6V0H0v30.3c0,0,72,32.6,158.4,30.5c39.2-0.7,92.8-6.7,134-22.4c21.2-8.1,52.2-18.2,79.7-24.2C399.3,7.9,411.6,7.5,421.9,6.5z"
+      fill="#fff"
+      transform="rotate(180 500 50)"></path>
+  </svg>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: var(--gradient);
+    color: #fff;
+    text-align: center;
+    padding: 170px 0 130px;
+    overflow: hidden;
+  }
+  .shapes {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 120%, rgba(255, 255, 255, 0.12) 0 22%, transparent 22.2%),
+      radial-gradient(circle at 92% -20%, rgba(255, 255, 255, 0.1) 0 26%, transparent 26.2%);
+  }
+  .inner {
+    position: relative;
+  }
+  h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 4.5vw, 3rem);
+    margin-bottom: 0.4em;
+  }
+  p {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0;
+  }
+  .wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 70px;
+  }
+</style>
